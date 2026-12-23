@@ -1,0 +1,146 @@
+
+#atlas-menu,.orbit-social-entry{display:none!important}
+.cube-rail{color:#67cbc1!important;background:#071015!important;border:1px solid #67cbc170!important;display:grid!important;place-items:center}
+.cube-rail svg{width:67%;height:67%}
+.orbit-idle .orbit-idle-figure,.orbit-idle .idle-trace,.orbit-idle .idle-telemetry,.orbit-idle .atlas-locked-cube{display:none!important}
+#cube-navigation{position:absolute;left:38.23529412%;top:0;width:61.76470588%;height:100%;z-index:4;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;color:#c5ccd2;font:500 clamp(10px,1vw,16px)/1.3 "Atlas Interface",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 84%,#0a151a90,transparent 72%)}
+#cube-navigation[hidden]{display:none!important}
+html[lang=en] #cube-navigation{font-family:"Orbit Interface",system-ui,sans-serif}
+.cube-head,.cube-foot{display:flex;flex-direction:column;gap:4px;position:absolute;z-index:12;inset-inline:3%;pointer-events:none}
+.cube-head{top:2.3%;align-items:flex-start}
+.cube-title{font:500 clamp(9px,.9vw,13px)/1.3 "Orbit Interface",system-ui,sans-serif;letter-spacing:.09em;color:#a8b4bb}
+.cube-title b{color:#67cbc1;letter-spacing:0;font:inherit}
+.cube-title span{opacity:.45}
+.cube-crumb{display:flex;gap:4px;align-items:center;flex-wrap:wrap;color:#53686e;font-size:clamp(8px,.8vw,12px)}
+#cube-navigation button{font:inherit;cursor:pointer}
+.cube-crumb button,.cube-foot button,.cube-panel button{background:#070b0e;color:#c5d7d6;border:1px solid #5c74746b;border-radius:2px;pointer-events:auto;padding:4px 7px;min-height:24px}
+.cube-crumb button:hover,.cube-foot button:hover,.cube-panel button:hover{border-color:#67cbc1;color:#67cbc1}
+.cube-field{position:absolute;inset:9% 0 9%;direction:ltr;overflow:visible}
+.cube-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.cube-links path{stroke:#67cbc1;stroke-width:.15;stroke-opacity:.23;fill:none;stroke-dasharray:.5 .45}
+.cube-node{position:absolute;transform:translate(-50%,-50%);padding:0;border:0;background:transparent;color:#e2e8e9;aspect-ratio:1;display:flex;align-items:center;justify-content:center;transition:width .55s cubic-bezier(.2,.65,.25,1),left .55s,top .55s,opacity .4s,filter .25s;touch-action:manipulation}
+.cube-node[hidden]{display:none}
+.cube-node svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #0d292c)}
+.cube-node span{position:absolute;top:92%;left:50%;transform:translateX(-50%);width:140%;text-align:center;direction:rtl;font-size:clamp(11px,1.1vw,16px);line-height:1.13;white-space:normal;overflow-wrap:normal;color:#d3dddf;text-shadow:0 1px 5px #000;background:radial-gradient(ellipse,#020608bd,transparent 70%);pointer-events:none}
+html[lang=en] .cube-node span{direction:ltr}
+.cube-node:not([data-depth="0"]) span{font-size:clamp(8px,.75vw,11px)}
+.cube-node[data-depth="2"] span,.cube-node[data-depth="3"] span{opacity:0}
+.cube-node:is(:hover,:focus-visible) span{opacity:1;color:#d5fff7}
+.cube-node:is(:hover,:focus-visible){opacity:1!important;z-index:10!important;outline:0;filter:drop-shadow(0 0 9px #67cbc150)}
+.cube-edge{fill:none;stroke:#83a6a9;stroke-width:.8;stroke-linecap:round;stroke-linejoin:round}
+.cube-edge.far{stroke:#546d72;stroke-width:.5}
+.cube-edge.front{stroke:#b4d3d4;stroke-width:.9}
+.cube-selected .cube-edge,.cube-node:hover .cube-edge{stroke:#67cbc1;stroke-width:1.05}
+.cube-selected .cube-edge.far{stroke:#3e8883;stroke-width:.65}
+.ico-face{fill:#1a4e49;stroke:#9bd3cb;stroke-width:.75;stroke-linejoin:round}
+.ico-side{fill:#10312f;stroke:#80a9a6;stroke-width:.75}
+.ico-top{fill:#366c65;stroke:#b0ded5;stroke-width:.75}
+.ico-line,.ico-ring{fill:none;stroke:#aee1d7;stroke-width:.9;stroke-linecap:round}
+.cube-foot{bottom:2%;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:space-between;font-size:clamp(8px,.85vw,12px)}
+.cube-hint{color:#829b9c;letter-spacing:.025em}
+.cube-panel{position:absolute;z-index:20;inset:13% 3% 8%;padding:clamp(10px,2vw,25px);overflow:auto;background:#071014f7;border:1px solid #67cbc16b;box-shadow:0 0 25px #000b;display:flex;align-content:flex-start;flex-wrap:wrap;gap:9px}
+.cube-panel[hidden]{display:none}
+.cube-panel h2,.cube-panel p{width:100%;margin:0}.cube-panel h2{font-size:1.25em;color:#c7f2eb}.cube-panel p{font-size:.87em;color:#a5b4b5;line-height:1.7}
+.cube-sheet-list{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cube-sheet-list button{text-align:start;min-height:34px}
+.cube-panel a{display:block;width:100%;color:#67cbc1;font-size:.86em}
+@media(max-width:720px){
+ .scene #cube-navigation{left:0;top:calc(var(--mat-y) + var(--model-y));width:100%;height:var(--board-width)}
+ .cube-head{top:1%}.cube-field{inset:13% 0 13%}.cube-foot{bottom:1%;justify-content:flex-start;gap:4px}.cube-hint{width:100%;font-size:8.5px}
+ .cube-node span{font-size:10px}.cube-node:not([data-depth="0"]) span{font-size:8px}
+ .cube-foot button,.cube-crumb button{padding:2px 5px;font-size:8px;min-height:20px}.cube-title{font-size:9px}
+ .cube-panel{inset:12% 2% 9%;padding:8px;gap:4px}.cube-sheet-list{grid-template-columns:1fr 1fr;gap:4px}.cube-sheet-list button{font-size:9px;min-height:27px}
+}
+@media(prefers-reduced-motion:reduce){.cube-node{transition:none}}
+
+/* Rev 02 — front-facing boxes and original Atlas meshes. */
+.cube-node svg{filter:drop-shadow(0 0 2px #0d292c)}
+.cube-symbol-render{filter:drop-shadow(0 0 3px #08191555)}
+.cube-edge{stroke:#8da3a8;stroke-width:.65}
+.cube-edge.far{stroke:#53666e;stroke-width:.55}
+.cube-edge.front{stroke:#b5c7cb;stroke-width:.85}
+.cube-field:before{content:"";position:absolute;left:3%;right:3%;top:18%;height:1px;background:linear-gradient(90deg,transparent,#789a9b3d 25%,#789a9b3d 75%,transparent);pointer-events:none}
+.cube-node span{top:93%}
+/* Rev 04: eye-height horizon, depth haze, and selective focus. */
+.cube-field:before{top:var(--cube-horizon,66%);background:linear-gradient(90deg,transparent,#789a9b43 25%,#789a9b43 75%,transparent)}
+.cube-node[data-depth="1"] svg{filter:blur(.28px) drop-shadow(0 0 1px #0d292c)}
+.cube-node[data-depth="2"] svg{filter:blur(.60px)}
+.cube-node[data-depth="3"] svg{filter:blur(.95px)}
+.cube-node:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 3px #67cbc155)}
+.cube-node[data-depth="0"] svg{filter:drop-shadow(0 0 2px #0d292c)}
+.cube-node[data-depth="1"] span{opacity:.65}
+.cube-node:is(:hover,:focus-visible) span{opacity:1}
+/* Rev 05: centered active options, branch columns and non-intercepting depth previews */
+#orbit-intro{display:none!important}
+.cube-field{isolation:isolate}
+.cube-node[data-role="preview"]{pointer-events:none!important;cursor:default!important}
+.cube-node[data-role="preview"] span{opacity:0!important}
+.cube-node[data-role="path"]{min-width:30px;z-index:16!important}
+.cube-node[data-role="path"] span{top:91%;width:145%;font-size:clamp(9px,.75vw,12px);color:#b5d4d3;background:none}
+.cube-node[data-role="path"].cube-selected span{color:#81e0d7}
+.cube-node[data-role="current"] span{color:#e1e8e8;font-size:clamp(12px,1.15vw,17px)}
+.cube-node[data-role="current"]:hover{filter:drop-shadow(0 0 7px #67cbc150)}
+.cube-node[data-role="current"] svg,.cube-node[data-role="path"] svg{pointer-events:none}
+.cube-has-path .cube-panel{inset:17% 19% 12%;z-index:20}
+.cube-has-path .cube-field{z-index:1}
+.cube-foot{justify-content:space-between;inset-inline:3%}
+@media(max-width:720px){
+ .cube-node[data-role="path"] span{font-size:7px;width:160%;line-height:1.08}
+ .cube-node[data-role="current"] span{font-size:10px}
+ .cube-has-path .cube-panel{inset:17% 19% 12%;padding:5px}
+ .cube-has-path .cube-sheet-list{grid-template-columns:1fr}
+}
+
+/* Rev 06: keep picked categories in the outside board margins; clean home view. */
+#cube-navigation{overflow:visible}
+.cube-node[data-role="path"] span{width:120%;font-size:clamp(9px,.72vw,12px)}
+.cube-node[data-role="current"] span{top:96%}
+.cube-node[data-role="path"] svg,.cube-node[data-role="current"] svg{overflow:visible}
+@media(min-width:721px){
+ .scene{--board-width:min(93vw,calc(100vw - 250px),calc((100svh - 126px)*1.61905),1440px)}
+ .cube-has-path .cube-panel{inset:14% 10% 12%}
+}
+@media(max-width:720px){
+ #cube-navigation{overflow:hidden}
+ .cube-node[data-role="path"] span{width:150%;font-size:7px}
+ .cube-node[data-role="current"] span{top:96%;font-size:10px}
+}
+
+/* Rev 07: keep both path columns while the atlas measurement sheet is open. */
+#cube-navigation.cube-sheet-view{background:none;pointer-events:none;z-index:8}
+.cube-sheet-view .cube-field{pointer-events:none}
+.cube-sheet-view .cube-field:before,.cube-sheet-view .cube-links{display:none}
+.cube-sheet-view .cube-node[data-role="path"]{pointer-events:auto}
+.cube-sheet-view .cube-panel{display:none!important}
+@media(max-width:720px){
+ .scene #cube-navigation.cube-sheet-view{position:relative;inset:auto;width:100%;height:276px;overflow:visible;margin:0 0 8px;padding:0;border-bottom:1px solid #273d40}
+ .cube-sheet-view .cube-field{inset:0}
+ .cube-sheet-view .cube-node[data-role="path"] span{font-size:8px;width:145%}
+}
+
+/* Rev 09: only one corresponding cube per depth on each rail. */
+.cube-node.cube-contextual .cube-edge.front{stroke:#91a7a9}
+.cube-node.cube-contextual span{color:#9baeb0}
+.cube-node.cube-contextual:hover span,.cube-node.cube-contextual:focus-visible span{color:#d5fff7}
+
+/* Rev 10: original pictograms and only relevant sheet codes, directly beside the division. */
+#cube-sheet-rail[hidden]{display:none!important}
+#cube-sheet-rail{position:absolute;z-index:9;left:calc(38.23529412% + 6px);top:45%;bottom:3%;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:clamp(3px,.5vh,7px);direction:ltr;pointer-events:none}
+.cube-sheet-row{display:flex;gap:3px;align-items:center;min-height:0;pointer-events:auto;color:#a8c0c3}
+.cube-sheet-symbol{display:grid;place-items:center;width:clamp(24px,2.4vw,36px);height:clamp(24px,2.4vw,36px);background:#081014ae;border:1px solid #536e755c;border-radius:2px;box-sizing:border-box}
+.cube-sheet-symbol svg{width:90%;height:90%}
+.cube-sheet-codes{display:flex;gap:3px;align-items:center}
+.cube-sheet-codes button{min-width:31px;height:26px;padding:0 3px;border:1px solid #536e755c;border-radius:2px;background:#081014c9;color:#b1c6c9;font:600 clamp(10px,.8vw,12px)/1 "Orbit Interface",monospace;cursor:pointer}
+.cube-sheet-codes button[aria-pressed=true]{color:#79e0d5;border-color:#79e0d5;background:#0b2527}
+.cube-sheet-codes button:is(:hover,:focus-visible){color:#e1fff9;border-color:#b1e6e1;outline:none}
+.cube-sheet-row:has(button[aria-pressed=true]) .cube-sheet-symbol{color:#79e0d5;border-color:#79e0d5}
+.cube-filtered-sheets #orbit-leaves{display:none!important}
+@media(min-width:721px) and (max-height:650px){#cube-sheet-rail{gap:2px}.cube-sheet-symbol{width:24px;height:24px}.cube-sheet-codes button{height:23px}}
+@media(max-width:720px){.scene #cube-sheet-rail{position:relative;inset:auto;width:100%;margin:6px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;pointer-events:auto}.cube-sheet-symbol{width:29px;height:29px}.cube-sheet-codes button{height:28px;min-width:35px;font-size:11px}}
+
+.cube-sheet-symbol{padding:0;cursor:pointer}.cube-sheet-symbol:is(:hover,:focus-visible){border-color:#b1e6e1;outline:none}
+
+/* Rev12: original interactive Vitruvian figure in the second, 13x13 golden square. */
+.orbit-idle .scene .orbit-idle-figure{display:block!important;left:0;top:38.095238095%;width:38.235294118%;height:61.904761905%;aspect-ratio:1;z-index:2;margin:0}
+#orbit-reset{display:none!important}
+@media(max-width:720px){.orbit-idle .scene .orbit-idle-figure{left:38.095238095%;top:var(--mat-y);width:61.904761905%;height:calc(var(--board-width)*13/21);aspect-ratio:1}}
