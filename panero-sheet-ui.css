@@ -1,0 +1,18 @@
+
+#panero-context-detail{margin-top:8px;border-top:1px solid #28464a;padding-top:6px;color:#aac4c5;font-size:12px}
+#panero-context-detail summary{cursor:pointer;color:#6dcac5;font-weight:600}
+#panero-context-detail p{font-size:12px;line-height:1.7;margin:4px 0 0;color:#c4d0d1}
+#panero-motion-controls{margin:8px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;direction:rtl;color:#b9e6e3;font:12px/1.45 "Orbit Interface",Tahoma,sans-serif;border-top:1px solid #315052;padding-top:8px}
+#panero-motion-controls[hidden]{display:none}
+#panero-motion-controls strong{grid-column:1/-1;text-align:start;color:#d0e8e8}
+#panero-motion-controls input{width:100%;accent-color:#72d6cd}
+#panero-motion-controls output{color:#aaf8ee;min-width:44px;text-align:center;font-weight:bold}
+#panero-motion-controls button{grid-column:1/-1;border:1px solid #477e7f;background:#112c2e;color:#adf4e7;padding:5px;border-radius:4px;cursor:pointer;font:inherit}
+#panero-motion-controls small{grid-column:1/-1;color:#a5bfc0;font-size:10px;line-height:1.6}
+#panero-motion-guide{position:absolute;inset:7%;width:86%;height:86%;pointer-events:none;z-index:8;overflow:visible}
+#panero-motion-guide:empty{display:none}
+.panero-motion-line{stroke:#8cf5e8;stroke-width:1.5;fill:none;filter:drop-shadow(0 0 3px #337f85)}
+.panero-motion-dashed{stroke:#9cbdc0;stroke-width:1.1;stroke-dasharray:5 4;fill:none;opacity:.85}
+.panero-motion-joint{fill:#d7fffa;stroke:#3eb2a6;stroke-width:1}
+.panero-motion-text{fill:#c9fffa;paint-order:stroke;stroke:#102323;stroke-width:4;stroke-linejoin:round;font:bold 13px Arial,sans-serif}
+.panero-cone{fill:#31bfb82b;stroke:#77e7de;stroke-width:1.2}

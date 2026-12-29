@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const atlas=window.ORBIT_ATLAS_DATA;
-if(!atlas || atlas.cards.length!==9)return;
+if(!atlas || atlas.cards.length<9)return;
 const isEn=()=>window.atlasLanguage.current==='en';
 const tr=(fa,en)=>isEn()?en:fa;
 const translated=text=>isEn()?(window.ATLAS_EN[text]??text):text;
@@ -36,7 +36,7 @@ hit.setAttribute('d',fullCircle(116));
 get('dial-ticks').setAttribute('d',Array.from({length:180},(_,i)=>stroke(i%5===0?110.8:114.7,117.9,i*2*Math.PI/180)).join(' '));
 get('dial-quarter').setAttribute('d',fullCircle(120));
 function buttons(){
- atlas.cards.forEach((c,i)=>{
+ atlas.cards.slice(0,9).forEach((c,i)=>{
   const li=document.createElement('div'), b=document.createElement('button'), reveal=document.createElement('span'), name=document.createElement('span');
   li.className='menu-entry';b.className='menu-slot';b.type='button';b.style.setProperty('--tone',c.color);
   b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',(i+1)+' · '+c.name);b.setAttribute('aria-pressed',String(!idle&&i===n));b.setAttribute('aria-controls','orbit-readout');
@@ -135,7 +135,7 @@ function refreshSamples(){
 }
 function addMetric(name,v,metricKey){
  const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('strong');
- a.textContent=name;b.textContent=v==null?'—':window.orbitUnits.format(v);li.dataset.measureKey=metricKey;li.append(a,b);vals.append(li);return {key:metricKey,name,value:b.textContent};
+ a.textContent=name;b.textContent=v==null?'—':window.orbitUnits.format(v);li.dataset.measureKey=metricKey;li.append(a,b);vals.append(li);return {key:metricKey,name,value:b.textContent,mm:v};
 }
 window.addEventListener('atlas:unit',()=>render());
 function render(full=false){
@@ -155,10 +155,10 @@ function render(full=false){
  }else{
   const [h,body]=l.guides[idx];const a=document.createElement('p'),b=document.createElement('p');
   a.className='orbit-guide-topic';b.className='orbit-guide-text';a.textContent=translated(h);b.textContent=translated(body);guide.append(a,b);
-  safeText(caption,tr('این برگ راهنمای کیفی است و صدک عددی ندارد.','This is a qualitative guide; no numeric percentiles apply.'));
+  safeText(caption,window.PANERO_SHEETS?.[l.code]?tr('نمونهٔ طراحی و حرکت؛ نه ضابطهٔ جاری یا صدک جمعیتی.','Design and motion example; not current code or population percentiles.'):tr('این برگ راهنمای کیفی است و صدک عددی ندارد.','This is a qualitative guide; no numeric percentiles apply.'));
  }
  typeWords(full?[get('orbit-title'),...leavesHost.children,stop,l.kind==='guide'?guide:vals,caption]:[stop,l.kind==='guide'?guide:vals]);
- if(!idle&&!social)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,growth:l.kind==='age'?{ages:l.ages,percent:l.percent,stature:l.values[sample],sample}:null,measurements,name:translated(l.name)}}));
+ if(!idle&&!social)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,growth:l.kind==='age'?{ages:l.ages,percent:l.percent,stature:l.values[sample],sample}:null,measurements,name:translated(l.name),source:src,sample,percentile:l.kind==="quant"?s[idx]:null,ageGroup:age.value}}));
 }
 const typingMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function typeWords(elements){

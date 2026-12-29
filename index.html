@@ -42,7 +42,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 </style><link rel="stylesheet" href="./orbit-interface.css?v=26"><link rel="stylesheet" href="./orbit-3d.css?v=atlas-interactions-1">
 <link rel="stylesheet" href="./orbit-social.css?v=atlas-interactions-1">
 <link rel="stylesheet" href="./orbit-mobile.css?v=20">
-</head>
+<link rel="stylesheet" href="./atlas-dimension.css?v=3"></head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
 <button class="orbit-unit-trigger" id="orbit-unit-trigger" type="button" aria-label="واحد اندازه‌گیری" data-en-label="Measurement unit" aria-expanded="false" aria-controls="orbit-unit-list"><span id="orbit-unit-current">mm</span></button>
 <div class="orbit-unit-wrap" id="orbit-unit-list" inert><div class="orbit-unit-list" role="group" aria-label="واحدهای اندازه‌گیری" data-en-label="Measurement units">
@@ -287,8 +287,8 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js?v=24"></script><script src="./orbit-interface.js?v=atlas-interactions-1"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=atlas-interactions-1"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12-lab"></script><script src="./orbit-measures.js?v=atlas-interactions-1"></script>
-<link rel="stylesheet" href="./orbit-lightlab.css?v=1"><script src="./orbit-lightlab.js?v=atlas-interactions-1"></script><script type="module" src="./orbit-3d.js?v=equipment-3"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js?v=24"></script><script src="./panero-sheet-data.js?v=final3"></script><script src="./orbit-interface.js?v=dimension-1"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=atlas-interactions-1"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=panero-2"></script><script src="./orbit-measures.js?v=manual-1"></script>
+<link rel="stylesheet" href="./orbit-lightlab.css?v=1"><script src="./orbit-lightlab.js?v=atlas-interactions-1"></script><script type="module" src="./orbit-3d.js?v=dimension-4"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const atlasDirectView = new URL(location.href).searchParams.get('view');
@@ -306,4 +306,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 }, {once:true});
 </script>
-<link rel="stylesheet" href="./orbit-menu-icons.css?v=1"><script src="./orbit-menu-icons.js?v=1"></script><link rel="stylesheet" href="./cube-navigation.css"><script src="./cube-navigation.js"></script></body></html>
+<link rel="stylesheet" href="./orbit-menu-icons.css?v=1"><script src="./orbit-menu-icons.js?v=1"></script><link rel="stylesheet" href="./cube-navigation.css"><script src="./cube-navigation.js?v=panero-2"></script><link rel="stylesheet" href="./panero-sheet-ui.css"><script src="./panero-sheet-ui.js?v=final3"></script></body></html>

@@ -153,7 +153,7 @@
   document.body.classList.remove('orbit-dimension-lock');
   for(const row of values.querySelectorAll('[data-measure-active]'))row.removeAttribute('data-measure-active');
  }
- function pick(){
+ function pick(){if(document.body.classList.contains("atlas-manual-measure-mode")){overlay.replaceChildren();focus.hidden=true;document.body.classList.remove("orbit-dimension-lock");return;}
   const key=hover??pinned??(sheet?.kind==='age'?'Growth P50':null),chosen=measurements.get(key);
   for(const row of values.querySelectorAll('li')){
    const active=!!chosen&&row.dataset.measureKey===key;
@@ -224,5 +224,5 @@
  window.addEventListener('atlas:idle',e=>{
   if(!e.detail)return;sheet=null;pose=null;basePose=null;preview=0;previousSheet='';show();
  });
- window.addEventListener('blur',()=>{hover=null;pick()});
+ window.addEventListener('atlas:manual-dimension',()=>{if(document.body.classList.contains('atlas-manual-measure-mode')){hover=null;overlay.replaceChildren();focus.hidden=true;document.body.classList.remove('orbit-dimension-lock')}else pick()}); window.addEventListener('blur',()=>{hover=null;pick()});
 })();

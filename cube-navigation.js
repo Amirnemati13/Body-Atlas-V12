@@ -29,6 +29,21 @@ const tree=[
 ];
 let byId=new Map(), levels=[[],[],[],[]];
 function index(nodes,parent=null,depth=0){nodes.forEach((n,i)=>{n.id=(parent?parent.id+'.':'')+(i+1);n.parent=parent;n.depth=depth;byId.set(n.id,n);levels[depth].push(n);index(n.children,n,depth+1)})} index(tree);
+
+const supplementByLeaf={
+ '1.1.1.1':['10A','10B'],
+ '1.1.2.1':['10A','10B','13A'],
+ '1.2.1.1':['10A','10B','11A','11B','12A','13A','15A'],
+ '1.2.2.1':['10A','10B','13A','14A','15A'],
+ '1.2.2.2':['10A','10B','11A'],
+ '2.1.1.1':['10A','10B','11A','11B','12B','13B'],
+ '2.1.2.1':['10A','10B','11A','13A','15A','15B'],
+ '2.1.2.2':['10B','12B','13B','14B','15B'],
+ '2.2.1.1':['10B'],
+ '2.2.1.2':['10B']
+};
+for(const node of levels[3])node.sheets=[...new Set([...node.sheets,...(supplementByLeaf[node.id]||[])])];
+
 const en=()=>window.atlasLanguage.current==='en', tr=(a,b)=>en()?b:a, name=n=>en()?n.en:n.fa;
 const main=document.querySelector('.scene'), side=document.querySelector('.side-menu');
 const stage=document.createElement('section');stage.id='cube-navigation';stage.setAttribute('aria-label','3D design category navigation');
@@ -188,7 +203,7 @@ function renderSheetRail(sheetView){
   sheetRail.setAttribute('aria-label',en()?'Related atlas sheets':'شیت‌های مرتبط');
   for(const group of [...new Set(codes.map(c=>c.slice(0,2)))]){
    const row=document.createElement('div');row.className='cube-sheet-row';
-   const symbol=document.createElement('button');symbol.type='button';symbol.className='cube-sheet-symbol';symbol.title=sheetLabel(codes.find(c=>c.startsWith(group)));symbol.setAttribute('aria-label',symbol.title);symbol.onclick=()=>{(row.querySelector('button[data-sheet][aria-pressed=true]')||row.querySelector('button[data-sheet]'))?.click()};symbol.innerHTML=window.atlasMenuIcon?.(Number(group)-1).replace(/railf/g,'leafrailf')||'';
+   const symbol=document.createElement('button');symbol.type='button';symbol.className='cube-sheet-symbol';symbol.title=sheetLabel(codes.find(c=>c.startsWith(group)));symbol.setAttribute('aria-label',symbol.title);symbol.onclick=()=>{(row.querySelector('button[data-sheet][aria-pressed=true]')||row.querySelector('button[data-sheet]'))?.click()};symbol.innerHTML=window.atlasMenuIcon?.((Number(group)>9?([0,1,1,6,7,4][Number(group)-10]??0):Number(group)-1)).replace(/railf/g,'leafrailf')||'';
    row.append(symbol);
    const options=document.createElement('div');options.className='cube-sheet-codes';
    for(const code of codes.filter(c=>c.startsWith(group))){

@@ -12,3 +12,6 @@
 
 ## Independent V12 edition
 Product and Place taxonomy, paired navigation, contextual sheet rail, illustrative 3D equipment, Vitruvian figure in the second golden square. This is a separate release; the original Body Atlas is unchanged. For educational, non-commercial use; refer to data source terms.
+
+## Panero and Zelnik expansion / 3D Dimension
+Twelve additional educational sheets and 63 source-backed statistical rows complement the original 18 sheets. Original numerical records and navigation taxonomy are unchanged. Original pose artwork remains illustrative. Manual dimensions are Euclidean model-space distances, with selected population and percentile calibration where available; other distances reflect modeled proportions, not measured individual anatomy or certified product specifications. The light laboratory has no pickable 3D mesh. For source provenance and calibration limitations, see [Sheet audit](Panero%20-%20Sheet%20Audit.html).

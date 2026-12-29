@@ -68,6 +68,64 @@ export function buildAtlasEquipment(id, sheet, bodyBox, entry, C, bodyModel){
  for(let x of [-.46,.46])for(let z of [-.49,-1.05,-1.61]){tube('Queue stanchion',[x,floor+.02,z],[x,floor+.94,z],.018,frame);tube('Base',[x,floor+.012,z],[x,floor+.025,z],.11,rubber)}
  for(let x of [-.46,.46])tube('Queue belt',[x,floor+.88,-.49],[x,floor+.88,-1.61],.012,accent)
  }
+
+ // Distinct educational props for the new topical sheets, using the true posed
+ // body box to avoid intersections. These props are schematic, not a new source
+ // of anthropometric dimensions.
+ const pg=entry.paneroGuide??0;
+ const beside=(bodyBox.max.x+.18);
+ function isolatedBlock(name,w,h,d,z=.1,x0=beside){box(name,x0+w/2,floor+h/2,z,w,h,d,matte)}
+ function bed(h=.45,drawer=false){
+   const w=.95,d=1.95,x=beside+w/2,z=.45;
+   box('Bed frame',x,floor+h-.085,z,w,.07,d,frame);
+   box('Mattress',x,floor+h-.025,z,w-.035,.07,d-.035,cushion);
+   box('Headboard',x,floor+h+.20,z+d/2-.02,w,.48,.038,matte);
+   for(let xx of [x-w/2+.07,x+w/2-.07])for(let zz of [z-d/2+.09,z+d/2-.09])box('Bed leg',xx,(floor+floor+h-.12)/2,zz,.05,h-.12,.05,frame);
+   if(drawer)box('Partly open under-bed drawer',beside-.035,floor+.13,z,.20,.18,.6,accent);
+ }
+ if(sheet==='11B'){bed(pg===2?.61:.406,pg===0);}
+ else if(sheet==='12A'||sheet==='12B'){
+   if(['05','15','16'].includes(id)){
+    chair();desk(Math.min(wrist-.028,floor+.75),.65,.96,.58);
+   }else {if(id==='04')chair();isolatedBlock('Dining table study',.8,.74,.8,.5);}
+ }
+ else if(sheet==='13A'||sheet==='13B'){
+   if(sheet==='13B'&&pg===0){
+    const aisle=1.219,w=.60;
+    for(const sg of [-1,1]){
+      let x=sg*(aisle/2+w/2);
+      box('Base cabinet',x,floor+.435,.15,w,.87,1.25,matte);box('Worktop',x,floor+.894,.15,w+.025,.04,1.28,frame);
+    }
+   }else{
+    const h=sheet==='13A'&&pg===1?.813:.914;
+    if(id==='15'){chair();desk(Math.min(wrist-.015,floor+h),.76,1,.61);}
+    else {
+      isolatedBlock(pg===2&&sheet==='13B'?'Basin cabinet':'Counter cabinet',.60,h-.035,.76,.42);
+      box('Countertop',beside+.30,floor+h-.017,.42,.63,.034,.80,frame);
+      if(sheet==='13B'&&pg===1)box('Open appliance front',beside+.28,floor+.11,-.04,.52,.04,.30,accent);
+      if(sheet==='13B'&&pg===2)box('Basin reference',beside+.30,floor+h+.025,.42,.47,.05,.32,cushion);
+    }
+   }
+ }
+ else if(sheet==='14A'||sheet==='14B'){
+  if(id==='08')pushcart();
+  else if(id==='17')queue();
+  else if(sheet==='14B'&&pg===2)bed(.61,false);
+  else if(sheet==='14B'&&pg===4){isolatedBlock('Equipment reference',.50,.73,.55,.48)}
+  else{
+   if(['04','05','15'].includes(id))chair();
+   isolatedBlock('Service counter',.62,.90,.96,.38);
+   box('Counter top',beside+.31,floor+.91,.38,.66,.035,1.0,frame);
+  }
+ }
+ else if(sheet==='15A'){
+   chair();const y=Math.min(wrist-.035,floor+.74);desk(y,.73,.99,.65);monitor(0,y,1.01);
+ }
+ else if(sheet==='15B'){
+   chair();box('Viewing screen',0,floor+1.3,2.05,1.35,.76,.045,screen);
+   for(const xx of [-.70,.70])box('Screen support',xx,floor+.65,2.06,.045,1.30,.045,frame);
+ }
+ else
  switch(id){
  case '04':chair();break;
  case '05':chair();desk(Math.min(wrist-.028,floor+.75),.65,.96,.58);break;
