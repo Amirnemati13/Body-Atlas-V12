@@ -25,11 +25,11 @@ html,body{font-family:"Orbit Interface","Atlas Interface",Tahoma,system-ui,sans-
 .orbit-sample[data-sample=female]{left:13.23529412%;top:14.28571429%}
 .orbit-sample[data-sample=male]{left:10.29411765%;top:23.80952381%}
 .orbit-sample::before{content:"";position:absolute;width:7px;height:7px;top:50%;left:50%;transform:translate(-50%,-50%);background:currentColor;clip-path:var(--atlas-star-shape)}
-.orbit-sample::after{content:attr(data-label);display:none;position:absolute;z-index:1;top:7px;left:calc(100% - 2px);white-space:nowrap;padding:1px 5px;border:1px solid #354048;background:#0c1114;color:#dcf3ef;font:500 10px/1.5 "Orbit Interface","Atlas Interface",Tahoma,sans-serif}
+.orbit-sample::after{content:attr(data-label);display:block;position:absolute;z-index:1;top:50%;left:calc(50% + 9px);transform:translateY(-50%);white-space:nowrap;padding:0 2px;border:0;background:none;color:#bed6d8;text-shadow:0 1px 4px #000,0 0 5px #000;font:500 10px/1.15 "Orbit Interface","Atlas Interface",Tahoma,sans-serif;pointer-events:none}.orbit-sample[aria-pressed=true]::after{color:#92ebdf}
 .orbit-sample[aria-pressed=true]{color:#92ebdf;--star-halo:#67cbc174}
 .orbit-sample:not(:disabled):is(:hover,:focus-visible){--star-halo:#9cded383}
 .orbit-sample:not(:disabled):hover::after,.orbit-sample:focus-visible::after{display:block}
-.orbit-sample:disabled{opacity:.38;cursor:default}
+.orbit-sample:disabled{opacity:.60;cursor:default}
 .orbit-sample:focus-visible{outline:1px solid #67cbc1;outline-offset:0}
 .orbit-word{animation:word-write 85ms steps(2,end) both;animation-delay:var(--word-delay,0ms)}
 @keyframes word-write{0%{opacity:0}55%{opacity:.65;text-shadow:0 0 5px #67cbc1}100%{opacity:1;text-shadow:none}}
