@@ -10,7 +10,15 @@ export function installAtlasDimension(api){
  const svg=document.createElementNS(NS,'svg');svg.classList.add('atlas-manual-dimensions');svg.setAttribute('hidden','');
  const panel=document.createElement('section');panel.className='atlas-dimension-panel';panel.hidden=true;
  panel.innerHTML='<div class="dim-header"><strong class="dim-title"></strong><button class="dim-close" type="button">×</button></div><div class="dim-profile" aria-live="polite"></div><div class="dim-ref" hidden><select class="dim-source" aria-label="Reference population"></select><select class="dim-sex" aria-label="Sex"></select><select class="dim-percent" aria-label="Percentile"></select></div><div class="dim-instructions" role="status"></div><div class="dim-results"></div><div class="dim-actions"><button type="button" class="dim-undo"></button><button type="button" class="dim-clear"></button></div>';
- const parent=api.canvas.parentElement;parent.append(svg,panel);
+  const parent=api.canvas.parentElement;parent.append(svg,panel);
+ // On compact screens the tool is an inline sheet control, never an overlay
+ // on the model. Restore the desktop floating panel when leaving mobile.
+ const compact=matchMedia('(max-width:720px)');
+ function placePanel(){
+  if(compact.matches){const scene=$('.scene'), anchor=$('#orbit-intro')||$('#orbit-readout');if(scene&&anchor&&panel.parentElement!==scene)scene.insertBefore(panel,anchor);}
+  else if(panel.parentElement!==parent)parent.append(panel);
+ }
+ compact.addEventListener('change',placePanel);placePanel();
  function labels(){refOptions();
   btn.title=tr('اندازه‌گیری دستی سه‌بعدی','3D dimension');btn.setAttribute('aria-label',btn.title);
   panel.querySelector('.dim-title').textContent=tr('اندازه‌گیری سه‌بعدی','3D DIMENSION');

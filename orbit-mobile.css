@@ -84,3 +84,9 @@
  .side-menu>*{flex:none}
  .side-menu .menu-entry,.side-menu .menu-slot,.side-menu .menu-reveal{height:31px}
 }
+
+/* The portrait board is transposed. Keep its Fibonacci construction in the
+   upper 13-unit section; the lower 21-unit figure square stays unobstructed. */
+@media(max-width:720px){
+ body:not(.orbit-idle) .construction :is(.spiral,.guides,#tiles){clip-path:url(#atlas-mobile-upper)}
+}

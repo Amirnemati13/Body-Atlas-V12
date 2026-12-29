@@ -3975,7 +3975,7 @@ window.dispatchEvent(new Event('panero:motion-ready'));
 
 
 
-import {installAtlasDimension} from './atlas-dimension.js?v=4';
+import {installAtlasDimension} from './atlas-dimension.js?v=5';
 window.atlasManualDimension=installAtlasDimension({
  V:D,Ray:Yn,Box3:At,canvas:qi,
  state:()=>({view:Ue,pose:_t,sheet:wt,metric:Bn??Ji}),
